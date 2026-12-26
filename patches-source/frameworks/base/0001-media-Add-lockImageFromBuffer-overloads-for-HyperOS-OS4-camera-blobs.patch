@@ -1,0 +1,70 @@
+From 16c13467f8656fb2a2197adb3b5ab949a502d22b Mon Sep 17 00:00:00 2001
+From: xorbidden <346448893+xorbidden@users.noreply.github.com>
+Date: Sun, 27 Dec 2026 00:10:42 +0100
+Subject: [PATCH] media: Add lockImageFromBuffer overloads for HyperOS OS4
+ camera blobs
+
+HyperOS OS4.0.4.0 camera JNI libraries import Android 17 QPR-era
+lockImageFromBuffer symbols with a trailing bool argument. Add
+compatibility overloads that preserve the existing implementation for
+current framework callers and satisfy the OS4 prebuilt library ABI.
+
+Change-Id: Ibb5f98b8425e8429009c12d1dbff6e2e29a196b9
+Signed-off-by: xorbidden <346448893+xorbidden@users.noreply.github.com>
+---
+ core/jni/android_media_Utils.cpp | 10 ++++++++++
+ core/jni/android_media_Utils.h   |  7 +++++++
+ 2 files changed, 17 insertions(+)
+
+diff --git a/core/jni/android_media_Utils.cpp b/core/jni/android_media_Utils.cpp
+index b0718b528..614fb8a71 100644
+--- a/core/jni/android_media_Utils.cpp
++++ b/core/jni/android_media_Utils.cpp
+@@ -771,6 +771,11 @@ status_t lockImageFromBuffer(sp<GraphicBuffer> buffer, uint32_t inUsage,
+     return OK;
+ }
+ 
++status_t lockImageFromBuffer(sp<GraphicBuffer> buffer, uint32_t inUsage,
++        const Rect& rect, int fenceFd, LockedImage* outputImage, bool /*allowOpaque*/) {
++    return lockImageFromBuffer(buffer, inUsage, rect, fenceFd, outputImage);
++}
++
+ status_t lockImageFromBuffer(BufferItem* bufferItem, uint32_t inUsage,
+         int fenceFd, LockedImage* outputImage) {
+     ALOGV("%s: Try to lock the BufferItem", __FUNCTION__);
+@@ -796,6 +801,11 @@ status_t lockImageFromBuffer(BufferItem* bufferItem, uint32_t inUsage,
+     return OK;
+ }
+ 
++status_t lockImageFromBuffer(BufferItem* bufferItem, uint32_t inUsage,
++        int fenceFd, LockedImage* outputImage, bool /*allowOpaque*/) {
++    return lockImageFromBuffer(bufferItem, inUsage, fenceFd, outputImage);
++}
++
+ int getBufferWidth(BufferItem* buffer) {
+     if (buffer == NULL) return -1;
+ 
+diff --git a/core/jni/android_media_Utils.h b/core/jni/android_media_Utils.h
+index 6f7621591..d5efb1ca6 100644
+--- a/core/jni/android_media_Utils.h
++++ b/core/jni/android_media_Utils.h
+@@ -43,9 +43,16 @@ status_t getLockedImageInfo(LockedImage* buffer, int idx, int32_t containerForma
+ status_t lockImageFromBuffer(sp<GraphicBuffer> buffer, uint32_t inUsage,
+         const Rect& rect, int fenceFd, LockedImage* outputImage);
+ 
++// Android 17 QPR ABI used by the HyperOS OS4 proprietary camera libraries.
++status_t lockImageFromBuffer(sp<GraphicBuffer> buffer, uint32_t inUsage,
++        const Rect& rect, int fenceFd, LockedImage* outputImage, bool allowOpaque);
++
+ status_t lockImageFromBuffer(BufferItem* bufferItem, uint32_t inUsage,
+         int fenceFd, LockedImage* outputImage);
+ 
++status_t lockImageFromBuffer(BufferItem* bufferItem, uint32_t inUsage,
++        int fenceFd, LockedImage* outputImage, bool allowOpaque);
++
+ int getBufferWidth(BufferItem *buffer);
+ 
+ int getBufferHeight(BufferItem *buffer);
+-- 
+2.53.0
+
