@@ -3,23 +3,24 @@ From: marcmyworld <moviesminister@gmail.com>
 Date: Mon, 23 Nov 2026 01:34:22 +0530
 Subject: Bypass NAL length prefixing on MediaCodec encoder
 
+Adapted for the OS4.0.4.0 camera APK, where the same NAL-format settings
+are configured in smali_classes10/Jr/f.smali.
+
 ---
- smali_classes5/De/h.smali | 2 +-
+ smali_classes10/Jr/f.smali | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/smali_classes5/De/h.smali b/smali_classes5/De/h.smali
-index 22059649..ecbfa283 100644
---- a/smali_classes5/De/h.smali
-+++ b/smali_classes5/De/h.smali
-@@ -776,7 +776,7 @@
+diff --git a/smali_classes10/Jr/f.smali b/smali_classes10/Jr/f.smali
+--- a/smali_classes10/Jr/f.smali
++++ b/smali_classes10/Jr/f.smali
+@@ -799,7 +799,7 @@
+     iget-object v3, v2, LJr/c;->e:LJr/p;
  
-     iget-boolean v7, v3, LDe/u;->y:Z
+     iget-boolean v7, v3, LJr/p;->x:Z
  
--    if-eqz v7, :cond_1c
-+    goto :cond_1c
+-    if-eqz v7, :cond_1e
++    goto :cond_1e
  
-     iget v7, v3, LDe/u;->l:I
- 
+     iget v7, v3, LJr/p;->l:I
 -- 
 2.56.0
-

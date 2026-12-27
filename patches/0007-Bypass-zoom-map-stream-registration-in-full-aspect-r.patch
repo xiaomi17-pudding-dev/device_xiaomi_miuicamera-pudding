@@ -6,25 +6,27 @@ Subject: Bypass zoom map stream registration in full aspect ratio
 On SM8850, the Optical Flow Engine (OFE) hardware downscaler with factor 6.4 maps the 19.5:9 crop ROI to a 304-line height window. Because the satmap stream minimum buffer height is 306 lines, the ROI cannot cover the satmap buffer (OFE output buffer[2]), causing GeoLibOfe to fail and triggering consecutive crash recovery resulting in camera provider SIGABRT.
 
 Omit registering the zoom map surface in full aspect ratio to prevent allocating OFE buffer[2], keeping full screen preview and capture stable.
+
+Adapted for OS4's obfuscated aspect-ratio helper and zoom-map controller class names.
 ---
- .../android/camera/module/Camera2Module.smali | 34 ++++++++++++++++++-
- smali/k8/j.smali                              |  9 +++++
- 2 files changed, 42 insertions(+), 1 deletion(-)
+ smali/com/android/camera/module/Camera2Module.smali | 24 +++++++++++++++++++++++-
+ smali_classes3/t9/j.smali                           | 10 ++++++++++
+ 2 files changed, 33 insertions(+), 1 deletion(-)
 
 diff --git a/smali/com/android/camera/module/Camera2Module.smali b/smali/com/android/camera/module/Camera2Module.smali
-index 816d1ed4..c4746c2b 100644
+index 76b58c0..29ada3d 100644
 --- a/smali/com/android/camera/module/Camera2Module.smali
 +++ b/smali/com/android/camera/module/Camera2Module.smali
-@@ -3596,8 +3596,40 @@
+@@ -4748,6 +4748,29 @@
  .end method
  
  .method private getZoomMapSurface()Landroid/view/Surface;
 -    .locals 0
 +    .locals 2
 +
-+    iget v0, p0, Lcom/android/camera/module/l;->mModuleIndex:I
++    iget v0, p0, Lcom/android/camera/module/o;->mModuleIndex:I
 +
-+    invoke-static {v0}, Lcom/android/camera/data/data/m;->u(I)Ljava/lang/String;
++    invoke-static {v0}, Lcom/android/camera/data/data/G;->n(I)Ljava/lang/String;
 +
 +    move-result-object v0
 +
@@ -36,36 +38,26 @@ index 816d1ed4..c4746c2b 100644
 +
 +    move-result v1
 +
-+    if-nez v1, :cond_ret_null
++    if-eqz v1, :cond_normal
 +
-+    invoke-static {v0}, Lue/a;->b(Ljava/lang/String;)F
-+
-+    move-result v0
-+
-+    invoke-static {v0}, Lw2/b;->c0(F)Z
-+
-+    move-result v0
-+
-+    if-eqz v0, :cond_normal
-+
-+    :cond_ret_null
 +    const/4 p0, 0x0
 +
 +    return-object p0
- 
++
 +    :cond_normal
-     iget-object p0, p0, Lcom/android/camera/module/Camera2Module;->mZoomMapController:Lk8/j;
++
+     iget-object p0, p0, Lcom/android/camera/module/Camera2Module;->mZoomMapController:Lt9/j;
  
      if-eqz p0, :cond_0
-diff --git a/smali/k8/j.smali b/smali/k8/j.smali
-index 37fcb7b8..a5f60e3c 100644
---- a/smali/k8/j.smali
-+++ b/smali/k8/j.smali
-@@ -872,6 +872,15 @@
+diff --git a/smali_classes3/t9/j.smali b/smali_classes3/t9/j.smali
+index a9a4441..234d46a 100644
+--- a/smali_classes3/t9/j.smali
++++ b/smali_classes3/t9/j.smali
+@@ -960,6 +960,16 @@
  .method public final a()Landroid/view/Surface;
      .locals 4
  
-+    iget-object v0, p0, Lk8/j;->f:Landroid/util/Size;
++    iget-object v0, p0, Lt9/j;->f:Landroid/util/Size;
 +
 +    if-nez v0, :cond_has_size
 +
@@ -74,9 +66,9 @@ index 37fcb7b8..a5f60e3c 100644
 +    return-object p0
 +
 +    :cond_has_size
-     iget-object v0, p0, Lk8/j;->e:Landroid/view/Surface;
++
+     iget-object v0, p0, Lt9/j;->e:Landroid/view/Surface;
  
      if-nez v0, :cond_0
 -- 
 2.56.0
-
