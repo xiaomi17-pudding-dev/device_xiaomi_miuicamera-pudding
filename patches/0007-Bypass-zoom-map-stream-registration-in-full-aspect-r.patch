@@ -17,7 +17,7 @@ diff --git a/smali/com/android/camera/module/Camera2Module.smali b/smali/com/and
 index 76b58c0..29ada3d 100644
 --- a/smali/com/android/camera/module/Camera2Module.smali
 +++ b/smali/com/android/camera/module/Camera2Module.smali
-@@ -4748,6 +4748,29 @@
+@@ -4748,7 +4748,29 @@
  .end method
  
  .method private getZoomMapSurface()Landroid/view/Surface;
@@ -45,10 +45,9 @@ index 76b58c0..29ada3d 100644
 +    return-object p0
 +
 +    :cond_normal
-+
+ 
      iget-object p0, p0, Lcom/android/camera/module/Camera2Module;->mZoomMapController:Lt9/j;
  
-     if-eqz p0, :cond_0
 diff --git a/smali_classes3/t9/j.smali b/smali_classes3/t9/j.smali
 index a9a4441..234d46a 100644
 --- a/smali_classes3/t9/j.smali
@@ -70,5 +69,3 @@ index a9a4441..234d46a 100644
      iget-object v0, p0, Lt9/j;->e:Landroid/view/Surface;
  
      if-nez v0, :cond_0
--- 
-2.56.0
