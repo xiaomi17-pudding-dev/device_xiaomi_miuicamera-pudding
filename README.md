@@ -41,7 +41,7 @@ verified.
 
 | OS3 customization | OS4 handling |
 | --- | --- |
-| Leica launcher icon | Stock OS4 `fns` WebP assets replaced OS3 `f1y` PNGs. |
+| Leica launcher icon | Patched: Marc's Leica Obsidian Lens icon replaces the OS4 `mipmap/fns` WebP assets (patch 0004). |
 | Square viewfinder, quick-view stream, parallel square crop, Pro square ratio | Target classes are absent or reorganized; retain stock paths. |
 | Leitzphone UI | Target class was renamed; retain stock UI. |
 | Live Photos | OS4 has its own implementation; retain it instead of applying the OS3 feature gate. |
